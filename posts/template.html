@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Evaluating Model Drift Detection in Production | Joshua Buchanan</title>
+
+  <!-- Meta -->
+  <meta name="description" content="A practical comparison of model drift detection techniques using real-world production data." />
+  <meta name="author" content="Joshua Buchanan" />
+
+  <!-- MathJax (optional – safe to keep even if unused) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Styling -->
+  <style>
+    :root {
+      --bg: #0f172a;
+      --fg: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --card: #020617;
+      --border: #1e293b;
+      --code-bg: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.75;
+    }
+
+    header {
+      padding: 2.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin-bottom: 0.25rem;
+      font-size: 2.2rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-top: 3rem;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+    }
+
+    ul {
+      margin-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      overflow-x: auto;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    code {
+      color: #bae6fd;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+    }
+
+    .callout {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin: 2rem 0;
+    }
+
+    figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Evaluating Model Drift Detection in Production</h1>
+    <div class="meta">
+      Joshua Buchanan · 14 March 2025 · 12 min read
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <p>
+        Model drift is one of the most common failure modes of deployed machine-learning systems.
+        In this post, I compare several practical drift detection techniques
+        (PSI, KS, and distributional monitoring) using real production data.
+      </p>
+
+      <div class="callout">
+        <strong>TL;DR</strong><br />
+        No single metric is sufficient. Combining population-level and feature-level
+        monitoring gives the most reliable signal.
+      </div>
+    </section>
+
+    <section>
+      <h2>1. What Is Model Drift?</h2>
+      <p>
+        Model drift occurs when the joint distribution of features and targets
+        changes between training and inference:
+      </p>
+
+      <p>
+        \[
+          P_{\text{train}}(X, Y) \neq P_{\text{prod}}(X, Y)
+        \]
+      </p>
+
+      <p>
+        In practice, we often monitor marginal feature distributions
+        rather than the full joint distribution.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Population Stability Index (PSI)</h2>
+
+      <p>
+        PSI is a commonly used metric in credit risk and marketing models.
+        It measures how much a feature distribution has shifted relative to training.
+      </p>
+
+      <pre><code>
+def psi(expected, actual, buckets=10):
+    ...
+      </code></pre>
+
+      <figure>
+        <img src="../assets/images/psi_example.png" alt="PSI example" width="100%" />
+        <figcaption>Example PSI drift for a key numerical feature</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>3. Practical Recommendations</h2>
+
+      <ul>
+        <li>Monitor both input features and model outputs</li>
+        <li>Use multiple metrics, not a single threshold</li>
+        <li>Log raw distributions for post-hoc analysis</li>
+        <li>Align retraining cadence with business impact</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>
+        Drift detection is not a one-size-fits-all problem.
+        The most effective systems combine statistical monitoring
+        with domain knowledge and operational context.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="/">← Back to Blog</a><br /><br />
+    © 2025 Joshua Buchanan
+  </footer>
+
+</body>
+</html>

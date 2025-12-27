@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Joshua Buchanan | Blog</title>
+
+  <!-- Meta -->
+  <meta name="description" content="Data science, statistics, and applied analytics blog by Joshua Buchanan." />
+  <meta name="author" content="Joshua Buchanan" />
+
+  <!-- Simple styling -->
+  <style>
+    :root {
+      --bg: #0f172a;
+      --fg: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --card: #020617;
+      --chip: #020617;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    nav {
+      margin-top: 1.5rem;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 0.75rem;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    h2 {
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      margin-top: 0;
+    }
+
+    article {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+    }
+
+    article p {
+      color: var(--muted);
+    }
+
+    article a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Skills layout */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skills-card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .chip {
+      background: var(--chip);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Joshua Buchanan</h1>
+    <p>
+      Data Science · Statistics 
+      <br />
+      Writing about things that interest me - usually in the realm of Statistics and Data Science.
+    </p>
+
+    <nav>
+      <a href="/">Blog</a>
+      <a href="https://github.com/joshuawb" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/joshuawb/" target="_blank">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main>
+     <!-- Plans -->
+    <section>
+      <h2>Plans</h2>
+
+      <article>
+        <h3> Plans for this blog </h3>
+        <p>
+          I plan to write some blog posts on things I find interesting. 
+        </p>
+      </article>
+
+    </section>
+
+    <!-- Blog posts -->
+    <section>
+      <h2>Latest Posts</h2>
+
+      <article>
+        <h3>📈 Master of Science in Statistics </h3>
+        <p>
+          Talking about my Master's program. 
+        </p>
+        <a href="posts/masters.html">Read more →</a>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 Joshua Buchanan · Built with plain HTML · Hosted on GitHub Pages
+  </footer>
+
+</body>
+</html>
